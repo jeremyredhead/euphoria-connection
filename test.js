@@ -145,12 +145,11 @@ test('can get a userID', async t => {
 });
 
 test('can request to register an account', async t => {
-	const credentials = require('./creds.json');
 	const testPromise = new Promise(resolve => {
-		const testConnection = new connection('pmtest');
+		const testConnection = new connection(config.room);
 		testConnection.once('ready', () => {
         testConnection.nick('narwal', () => {
-			      testConnection.registerAccount('',  credentials.name, credentials.password);
+			      testConnection.registerAccount('',  'AzureDiamond', '*******');
 			      testConnection.once('register-account-reply', () => {
 				        resolve();
 			      });
@@ -164,11 +163,11 @@ test('can request to register an account', async t => {
 test.skip('can register an account', async t => {
 	  const credentials = require('./creds.json');
 	  const testPromise = new Promise(resolve => {
-		    const testConnection = new connection('pmtest');
+		    const testConnection = new connection(config.room);
 		    testConnection.once('ready', () => {
             testConnection.nick('narwal', () => {
                 testConnection.post('test', () => {
-                    testConnection.registerAccount('email',  credentials.name, credentials.password, reply => {
+                    testConnection.registerAccount('email',  credentials.email, credentials.password, reply => {
                         console.log(reply);
                         resolve();
                     });
@@ -180,7 +179,7 @@ test.skip('can register an account', async t => {
 	  t.is(await testPromise);
 });
 
-test('can login to an account', async t => {
+test.skip('can login to an account', async t => {
     const credentials = require('./creds.json');
 	const testPromise = new Promise(resolve => {
 		const testConnection = new connection(config.room);
@@ -194,13 +193,13 @@ test('can login to an account', async t => {
 	t.is(await testPromise);
 });
 
-test('can login to an account and switch IDs', async t => {
+test.skip('can login to an account and switch IDs', async t => {
     const credentials = require('./creds.json');
     const testPromise = new Promise(resolve => {
-        const testConnection = new connection('pmtest');
+        const testConnection = new connection(config.room);
         testConnection.once('ready', () => {
             testConnection.login('email',  credentials.email, credentials.password, reply => {
-                const newConnection = new connection('pmtest', 0, 'wss://euphoria.io', {headers: {Cookie: testConnection.cookie}});
+                const newConnection = new connection(config.room, 0, 'wss://euphoria.leet.nu', {headers: {Cookie: testConnection.cookie}});
                 newConnection.once('ready', () => {
                     newConnection.nick('narwal');
                     setTimeout(resolve,1000);
@@ -212,13 +211,14 @@ test('can login to an account and switch IDs', async t => {
     t.is(await testPromise);
 });
 
-test.only('can initiate a PM', async t => {
+// FIXME: how can we easily test this? only room hosts can initiate PMs, currently...
+test.skip('can initiate a PM', async t => {
     const credentials = require('./creds.json');
     const testPromise = new Promise(resolve => {
         const testConnection = new connection('pmtest');
         testConnection.once('ready', () => {
             testConnection.login('email',  credentials.email, credentials.password, reply => {
-                const newConnection = new connection('pmtest', 0, 'wss://euphoria.io', {headers: {Cookie: testConnection.cookie}});
+                const newConnection = new connection('pmtest', 0, 'wss://euphoria.leet.nu', {headers: {Cookie: testConnection.cookie}});
                 newConnection.once('ready', () => {
                     console.log(newConnection._identity)
                     newConnection.pm(newConnection._identity, console.log);

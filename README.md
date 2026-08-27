@@ -1,5 +1,5 @@
 # euphoria-connection [![Build Status](https://travis-ci.org/kaliumxyz/euphoria-connection.svg?branch=master)](https://travis-ci.org/kaliumxyz/euphoria-connection)
-> make connections to [euphoria.io](https://euphoria.io/) :D.
+> make connections to [euphoria](https://euphoria.leet.nu/) :D.
 
 ## install
 simply download it from npm.
