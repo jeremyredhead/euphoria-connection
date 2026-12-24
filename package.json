@@ -7,7 +7,7 @@
   "author": "kalium",
   "license": "MIT",
   "dependencies": {
-    "ws": "^7.2.3"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "ava": "^0.25.0"
